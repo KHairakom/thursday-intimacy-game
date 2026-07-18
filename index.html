@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Mobile Web App Optimization -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1C0207">
+  <title>ليلة الخميس الحميمة – لعبة التقارب والانسجام الزوجي الفاخرة</title>
+  <meta name="description" content="لعبة تفاعلية رومانسية وجريئة للزوجين لتعزيز التقارب العاطفي والجسدي وتجديد العلاقة الحميمة في ليلة الخميس الدافئة.">
+  
+  <!-- Google Fonts for Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Glowing Orbs & Particles -->
+  <div class="particles-container" id="particles-container"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Sound Controller -->
+  <div class="music-controller">
+    <button id="btn-music-toggle" class="btn-circle" title="موسيقى السهرة الهادئة">
+      <span class="music-icon">🎵</span>
+      <span class="music-status-text">تشغيل النغمات</span>
+    </button>
+  </div>
+
+  <!-- ================= SCREEN 1: WELCOME & CONFIGURATION ================= -->
+  <section class="game-screen active" id="screen-welcome">
+    <div class="welcome-card glass-panel animate-fade-in">
+      <div class="luxury-badge">
+        <span class="badge-icon">👑</span>
+        <span class="badge-text">مساحة زوجية خاصة وآمنة بالكامل</span>
+      </div>
+      
+      <h1 class="main-title">🍷 ليلة الخميس الحميمة</h1>
+      <h2 class="main-subtitle">لعبة التقارب العاطفي والجسدي الفاخرة</h2>
+      
+      <p class="welcome-intro">
+        أهلاً بكما في سهرتكما الخاصة. هذه اللعبة مُصمّمة خصيصاً لتجاوز روتين الحياة اليومية، وفتح آفاق جديدة من الحوار العاطفي الدافئ، والتعبير الصريح عن الرغبات والتفضيلات الحميمة والجسدية بينكما بكل محبة ومتعة.
+      </p>
+
+      <!-- Spouses Configuration Form -->
+      <div class="form-container">
+        <!-- Husband Block -->
+        <div class="input-group">
+          <label for="husband-name">🤵 اسم الزوج</label>
+          <input type="text" id="husband-name" placeholder="اكتب اسم الزوج هنا..." value="الزوج">
+          <div class="avatar-selector" id="husband-avatar-select">
+            <span class="avatar-option selected" data-avatar="🤵">🤵</span>
+            <span class="avatar-option" data-avatar="👑">👑</span>
+            <span class="avatar-option" data-avatar="🔥">🔥</span>
+            <span class="avatar-option" data-avatar="❤️">❤️</span>
+          </div>
+        </div>
+
+        <!-- Wife Block -->
+        <div class="input-group">
+          <label for="wife-name">👰 اسم الزوجة</label>
+          <input type="text" id="wife-name" placeholder="اكتب اسم الزوجة هنا..." value="الزوجة">
+          <div class="avatar-selector" id="wife-avatar-select">
+            <span class="avatar-option selected" data-avatar="👰">👰</span>
+            <span class="avatar-option" data-avatar="👑">👑</span>
+            <span class="avatar-option" data-avatar="✨">✨</span>
+            <span class="avatar-option" data-avatar="💖">💖</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intimacy Game Levels / Moods -->
+      <div class="level-selection-container">
+        <h3 class="selector-title">🕯️ اختر مستوى عمق وجرأة السهرة:</h3>
+        <div class="level-options">
+          <label class="level-card">
+            <input type="radio" name="game-level" value="warm" checked>
+            <div class="level-card-inner">
+              <span class="level-icon">🌸</span>
+              <span class="level-name">رومانسي دافئ</span>
+              <span class="level-desc">تركيز على الحوار العاطفي، الذكريات، واللمسات اللطيفة.</span>
+            </div>
+          </label>
+          
+          <label class="level-card">
+            <input type="radio" name="game-level" value="intimate">
+            <div class="level-card-inner">
+              <span class="level-icon">🔥</span>
+              <span class="level-name">حميمي مثير</span>
+              <span class="level-desc">يتناول التفضيلات الجسدية، والتواصل الحسي، والأسئلة الأكثر جرأة.</span>
+            </div>
+          </label>
+          
+          <label class="level-card">
+            <input type="radio" name="game-level" value="bold">
+            <div class="level-card-inner">
+              <span class="level-icon">🔞</span>
+              <span class="level-name">جريء جداً</span>
+              <span class="level-desc">صراحة كاملة حول العلاقة الجنسية، الخيالات، والتحديات الجسدية الخاصة.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-start-prep" class="btn-primary">
+        <span>ابدأ التحضير للسهرة</span> ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: PREPARATION CHECKLIST ================= -->
+  <section class="game-screen" id="screen-prep">
+    <div class="prep-card glass-panel animate-fade-in">
+      <h2 class="screen-title">🕯️ تهيئة الأجواء الحسية الخاصة</h2>
+      <p class="screen-desc">
+        للحصول على أقصى درجات الانسجام والمتعة الليلة، خذا بضع دقائق لتهيئة المكان معاً. أكملوا القائمة التالية لتفعيل حواسكما الخمس:
+      </p>
+
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" class="prep-check">
+            <span class="check-custom"></span>
+            <div class="check-content">
+              <span class="check-title">👁️ البصر: إضاءة دافئة وخافتة</span>
+              <span class="check-detail">أغلقا الأنوار البيضاء القوية. استخدما الشموع أو إضاءة صفراء خافتة لتهدئة الأعصاب.</span>
+            </div>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" class="prep-check">
+            <span class="check-custom"></span>
+            <div class="check-content">
+              <span class="check-title">👃 الشم: تعطير الغرفة والجسد</span>
+              <span class="check-detail">استخدما فواحة بالزيوت العطرية المفضلة لكما (لافندر، ياسمين، أو صندل) مع رشة من عطر خاص.</span>
+            </div>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" class="prep-check">
+            <span class="check-custom"></span>
+            <div class="check-content">
+              <span class="check-title">👅 التذوق: مسليات ومشروبات دافئة</span>
+              <span class="check-detail">حضرا مشروباً دافئاً أو بارداً تحبانه مع بعض الفواكه الخفيفة أو الشوكولاته الداكنة.</span>
+            </div>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" class="prep-check">
+            <span class="check-custom"></span>
+            <div class="check-content">
+              <span class="check-title">📱 الانعزال الرقمي التام</span>
+              <span class="check-detail">ضعا الهواتف على وضع الصامت بعيداً عن الغرفة لتركيز انتباهكما كاملاً على بعضكما البعض.</span>
+            </div>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" class="prep-check">
+            <span class="check-custom"></span>
+            <div class="check-content">
+              <span class="check-title">👗 الأناقة المريحة والجاذبة</span>
+              <span class="check-detail">ارتديا ملابس مريحة، ناعمة وجذابة تمنحكما شعوراً بالثقة والدلال.</span>
+            </div>
+          </label>
+        </li>
+      </ul>
+
+      <div class="prep-footer">
+        <button id="btn-back-to-welcome" class="btn-secondary">السابق</button>
+        <button id="btn-enter-game" class="btn-primary" disabled>
+          <span>نحن جاهزان بالكامل، لنبدأ!</span> 🚀
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: GAME PLAY ARENA ================= -->
+  <section class="game-screen" id="screen-play">
+    <div class="play-grid-container">
+      
+      <!-- Left Column: Interactive Spin Wheel & Drawn Intimate Card -->
+      <div class="arena-left-pane">
+        
+        <!-- Active Player Indicator Banner -->
+        <div class="active-player-banner glass-panel" id="player-banner">
+          <span class="current-turn-icon" id="turn-avatar">🤵</span>
+          <div class="turn-details">
+            <span class="turn-label">الدور الحالي لـ:</span>
+            <span class="turn-name" id="turn-name">الزوج</span>
+          </div>
+        </div>
+
+        <!-- Wheel and Card Deck Zone -->
+        <div class="wheel-and-card-wrapper">
+          <!-- Spinning Roulette Wheel -->
+          <div class="wheel-box glass-panel">
+            <div class="wheel-pointer">👇</div>
+            <div class="wheel-container">
+              <svg class="spin-wheel" id="spin-wheel" viewBox="0 0 200 200">
+                <!-- Segments dynamically rendered via JS (6 categories) -->
+              </svg>
+            </div>
+            <button id="btn-spin" class="btn-spin-wheel">أدر عجلة الإثارة 🎡</button>
+          </div>
+
+          <!-- 3D Intimate Card Display -->
+          <div class="card-box glass-panel" id="card-box-zone">
+            <!-- Instructions before spin -->
+            <div class="card-box-placeholder" id="card-placeholder">
+              <div class="placeholder-icon">🍷</div>
+              <p>أديرا العجلة لتحديد فئة الكرت وجلب التحدي أو السؤال الحميمي التالي!</p>
+            </div>
+
+            <!-- Flipped Card Structure -->
+            <div class="romantic-card-container hidden" id="card-container">
+              <div class="romantic-card" id="romantic-card">
+                <!-- Card Front -->
+                <div class="card-face card-front" id="card-front-face">
+                  <div class="card-ornament top-left"></div>
+                  <div class="card-ornament top-right"></div>
+                  <div class="card-ornament bottom-left"></div>
+                  <div class="card-ornament bottom-right"></div>
+                  <div class="card-category-icon" id="card-front-icon">💬</div>
+                  <h3 class="card-category-title" id="card-front-category">همسات وحوار عاطفي</h3>
+                  <p class="card-prompt-click">انقر للكشف عن الكرت 🔓</p>
+                </div>
+                <!-- Card Back -->
+                <div class="card-face card-back" id="card-back-face">
+                  <div class="card-ornament top-left"></div>
+                  <div class="card-ornament top-right"></div>
+                  <div class="card-ornament bottom-left"></div>
+                  <div class="card-ornament bottom-right"></div>
+                  <div class="card-category-tag" id="card-back-tag">همسات وحوار عاطفي</div>
+                  <div class="card-content-text" id="card-text">
+                    ما هو الشيء العاطفي الذي أقوم به ويجعلك تشعر بالارتباط الكامل معي؟
+                  </div>
+                  <!-- Points associated with card -->
+                  <div class="card-reward-indicator" id="card-points-label">+10 قلوب</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Panel for Card Completion -->
+        <div class="round-actions hidden" id="round-actions">
+          <button id="btn-fail" class="btn-action-fail">❌ تجاوز / خجل</button>
+          <button id="btn-success" class="btn-action-success">❤️ تم بنجاح (+النقاط)</button>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Scores, Romantic Event Logs & End Game -->
+      <div class="arena-right-pane">
+        
+        <!-- Scoreboards for Husband and Wife -->
+        <div class="players-score-wrap">
+          
+          <div class="player-score-card glass-panel" id="score-card-husband">
+            <span class="player-avatar" id="avatar-husband-disp">🤵</span>
+            <div class="player-stats">
+              <span class="player-title" id="name-husband-disp">الزوج</span>
+              <span class="player-hearts" id="score-husband-disp">0 قلوب</span>
+            </div>
+            <div class="score-modifier">
+              <button class="btn-mod" onclick="modifyScore('husband', -5)">-</button>
+              <button class="btn-mod" onclick="modifyScore('husband', 5)">+</button>
+            </div>
+          </div>
+
+          <div class="player-score-card glass-panel" id="score-card-wife">
+            <span class="player-avatar" id="avatar-wife-disp">👰</span>
+            <div class="player-stats">
+              <span class="player-title" id="name-wife-disp">الزوجة</span>
+              <span class="player-hearts" id="score-wife-disp">0 قلوب</span>
+            </div>
+            <div class="score-modifier">
+              <button class="btn-mod" onclick="modifyScore('wife', -5)">-</button>
+              <button class="btn-mod" onclick="modifyScore('wife', 5)">+</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live History/Log of Actions -->
+        <div class="history-log-panel glass-panel">
+          <h3 class="panel-subtitle">📜 سجل اللحظات الجميلة</h3>
+          <div class="log-entries" id="log-entries">
+            <div class="log-placeholder">لا توجد أحداث بعد. ابدأوا اللعب ليسجل التاريخ لحظاتكم الحميمة.</div>
+          </div>
+        </div>
+
+        <!-- End Game Button -->
+        <div class="game-control-footer">
+          <button id="btn-end-game" class="btn-danger-outline">إنهاء السهرة وتوقيع ميثاق الحب 📜</button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 4: END GAME & INTIMACY COVENANT ================= -->
+  <section class="game-screen" id="screen-end">
+    <div class="end-screen-container glass-panel animate-fade-in">
+      
+      <div class="publisher-badge-end">
+        <span class="badge-icon">💖</span>
+        <span class="publisher-text">ميثاق العهد والحميمية المقدسة</span>
+      </div>
+
+      <h2 class="screen-title">🍷 نهاية سهرتنا الحميمة</h2>
+      <p class="screen-desc">
+        شكراً لكما على هذه الصراحة، والدفء، والمشاركة الصادقة الليلة. لقد عززتما رصيدكما من التقارب العاطفي والجسدي بشكل رائع!
+      </p>
+
+      <!-- Compatibility Gauge / Intimacy Rating -->
+      <div class="compatibility-result-box">
+        <div class="compatibility-gauge">
+          <svg width="120" height="120">
+            <circle class="circle-bg" cx="60" cy="60" r="50"></circle>
+            <circle class="circle-progress" id="end-progress-circle" cx="60" cy="60" r="50"></circle>
+          </svg>
+          <div class="gauge-percentage" id="end-percentage-text">100%</div>
+        </div>
+        <div class="compatibility-feedback">
+          <h3 class="feedback-title" id="end-feedback-title">الانسجام والحميمية المطلقة!</h3>
+          <p class="feedback-msg" id="end-feedback-msg">
+            علاقتكما مفعمة بالشغف والجرأة الصحية والتوافق الجسدي الرائع. هذه الليلة تثبت أنكما تفهمان بعضكما وتملكان مفاتيح قلب وعقل شريك حياتكما. حافظا على هذا التقارب دائمًا كركيزة لحياتكما الزوجية.
+          </p>
+        </div>
+      </div>
+
+      <!-- Printable Covenant Document Section -->
+      <div class="covenant-wrapper" id="covenant-print-area">
+        <div class="covenant-card animate-pulse-soft">
+          <div class="covenant-border">
+            <div class="covenant-ornament top-left">❦</div>
+            <div class="covenant-ornament top-right">❦</div>
+            <div class="covenant-ornament bottom-left">❦</div>
+            <div class="covenant-ornament bottom-right">❦</div>
+            
+            <div class="cov-header">
+              <span class="cov-tagline">"وجعل بينكم مودة ورحمة وسكنًا"</span>
+              <h2 class="cov-title">مِيثَاقُ الحُبِّ وَالحَمِيمِيَّةِ الزَّوْجِيَّةِ</h2>
+            </div>
+            
+            <p class="cov-body">
+              شهدت هذه الليلة المباركة، ليلة الخميس الموافق <span class="cov-fill" id="cov-date">...</span>، سهرة مفعمة بالمحبة الصادقة، والصراحة التامة، والتقارب الحسي والجسدي الكامل بين الزوجين:
+              <br><br>
+              🤵 السيد: <strong class="cov-fill" id="cov-husband-name">الزوج</strong> 
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              👰 السيدة: <strong class="cov-fill" id="cov-wife-name">الزوجة</strong>
+              <br><br>
+              حيث تعاهدا بقلوبٍ محبّة ونفوسٍ مطمئنة على استمرار الوصال الجسدي والروحي، والاهتمام الدائم باحتياجات ورغبات بعضهما البعض الحميمة، وتخصيص مساحات آمنة للحوار والصراحة والتعبير الصادق عن مشاعرهما ورغباتهما دون خجل أو تقصير.
+              <br>
+              تعتبر هذه الوثيقة رمزاً متجدداً للمودة والسكن، مبنية على الوفاء ومزينة بحسن المعاشرة والاهتمام.
+            </p>
+
+            <div class="cov-signatures">
+              <div class="signature-box">
+                <span class="sig-label">توقيع الزوج</span>
+                <div class="sig-line" contenteditable="true" placeholder="اكتب توقيعك هنا..."></div>
+              </div>
+              <div class="signature-box">
+                <span class="sig-label">توقيع الزوجة</span>
+                <div class="sig-line" contenteditable="true" placeholder="اكتب توقيعك هنا..."></div>
+              </div>
+            </div>
+
+            <div class="cov-footer">
+              <span>تأسس بالمحبة، ويدوم بالاهتمام المستمر والسكينة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="end-actions">
+        <button id="btn-print-cov" class="btn-primary">
+          <span>حفظ وطباعة ميثاق المحبة 🖨️</span>
+        </button>
+        <button id="btn-restart" class="btn-secondary">سهرة جديدة 🔄</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JS Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
